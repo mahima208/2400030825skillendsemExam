@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<select id="sub" onchange="filterData()">
+  <option>All</option><option>Maths</option><option>Science</option><option>English</option>
+</select>
+
+<input id="min" type="number" placeholder="Min" oninput="filterData()">
+<input id="max" type="number" placeholder="Max" oninput="filterData()">
+
+<table border="1">
+<thead>
+<tr>
+  <th onclick="sort('name')">Name</th>
+  <th onclick="sort('subject')">Subject</th>
+  <th onclick="sort('marks')">Marks</th>
+</tr>
+</thead>
+<tbody id="body"></tbody>
+</table>
+
+<script>
+let data = [
+  {name:"Amit",subject:"Maths",marks:85},
+  {name:"Riya",subject:"Science",marks:92},
+  {name:"John",subject:"English",marks:76},
+  {name:"Sara",subject:"Maths",marks:67}
+];
+
+let asc = true;
+
+function show(list) {
+  document.getElementById("body").innerHTML =
+    list.map(d => <tr><td>${d.name}</td><td>${d.subject}</td><td>${d.marks}</td></tr>).join("");
+}
+
+function sort(key) {
+  asc = !asc;
+  data.sort((a,b)=> asc ? a[key]>b[key] : a[key]<b[key]);
+  show(data);
+}
+
+function filterData() {
+  let s = document.getElementById("sub").value;
+  let min = document.getElementById("min").value;
+  let max = document.getElementById("max").value;
+
+  let out = data.filter(d =>
+    (s==="All" || d.subject===s) &&
+    (!min || d.marks>=min) &&
+    (!max || d.marks<=max)
+  );
+  show(out);
+}
+
+show(data);
+</script>
+
+</body>
+</html>
